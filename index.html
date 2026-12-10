@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Una pequeña pregunta, un gran plan. Elige nuestra fecha y una actividad para una cita para dos." />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%icons/favicon.ico" />
+    <title>Una cita - Edición para dos</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page-loading-background: #f6f6f6;
+        --page-loading-icon-color: #000000;
+        --page-loading-shine-color: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-loading-background: #1f1f1f;
+          --page-loading-icon-color: #ffffff;
+          --page-loading-shine-color: #000000;
+        }
+      }
+
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      .page-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--page-loading-icon-color);
+        background: var(--page-loading-background);
+        opacity: 1;
+        transition: opacity 240ms ease-out;
+      }
+
+      .page-loading--leaving {
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .page-loading__icon {
+        display: block;
+        width: 80px;
+        height: 80px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page-loading {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="page-loading" class="page-loading" role="status" aria-label="Cargando la invitación">
+        <svg class="page-loading__icon" aria-hidden="true" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g id="page-loading-icon-shape" clip-path="url(#page-loading-icon-clip)">
+            <path d="M23.2705 9.22583C25.3993 9.22584 27.3 10.5588 28.0264 12.5598L29.6582 17.054L38.2275 14.2903C40.1198 13.68 42.195 14.2351 43.5303 15.7083L44.9043 17.2249C46.7705 19.2838 46.6271 22.4625 44.583 24.345L37.6416 30.7375L43.1162 36.2844C45.5153 38.715 44.3757 42.8321 41.0684 43.6829L37.7529 44.5354C35.8631 45.0214 33.8573 44.7602 32.1543 43.8069L23.2881 38.844L21.667 41.7922C20.7777 43.409 19.0786 44.4133 17.2334 44.4133H12.5996C9.95017 44.4132 8.05077 41.8576 8.81445 39.3206L16.79 12.8274C17.4336 10.6894 19.4021 9.22583 21.6348 9.22583H23.2705ZM21.6348 11.7561C20.5184 11.7561 19.5337 12.4879 19.2119 13.5569L11.2373 40.05C10.9624 40.9634 11.6459 41.883 12.5996 41.8831H17.2334C18.156 41.8831 19.0056 41.3809 19.4502 40.5725L21.5977 36.6672L21.6357 36.6028C22.027 35.9701 22.8381 35.7379 23.5049 36.0676L23.5713 36.1028L33.3896 41.5999C34.5246 42.2353 35.8619 42.4091 37.1221 42.0852L40.4375 41.2327C41.8551 40.8681 42.3437 39.1034 41.3154 38.0618L35.4033 32.0715C34.637 31.2949 34.6672 30.0382 35.4697 29.2991L42.8691 22.4836C43.8912 21.5424 43.9633 19.9535 43.0303 18.9241L41.6553 17.4075C40.9876 16.6709 39.9501 16.3934 39.0039 16.6985L29.4951 19.7649C28.7238 20.0136 27.8939 19.6076 27.6172 18.8459L25.6484 13.4221C25.2851 12.4219 24.3347 11.7561 23.2705 11.7561H21.6348ZM29.6963 24.0393C30.355 24.1936 30.6767 25.226 30.415 26.3459C30.1531 27.4662 29.4061 28.25 28.7471 28.0959C28.0883 27.9415 27.7665 26.9083 28.0283 25.7883C28.2902 24.6681 29.0373 23.8852 29.6963 24.0393ZM24.0293 23.4104C24.6881 23.5647 25.0099 24.5979 24.748 25.718C24.4861 26.8381 23.739 27.6211 23.0801 27.467C22.4214 27.3126 22.0995 26.2794 22.3613 25.1594C22.6233 24.0393 23.3703 23.2563 24.0293 23.4104Z" fill="currentColor" />
+          </g>
+          <rect width="54" height="54" fill="url(#page-loading-shine)" mask="url(#page-loading-icon-mask)" />
+          <defs>
+            <linearGradient id="page-loading-shine" x1="0" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="translate(-68 0)">
+              <stop offset="0.35" stop-color="var(--page-loading-shine-color)" stop-opacity="0" />
+              <stop offset="0.5" stop-color="var(--page-loading-shine-color)" stop-opacity="0.72" />
+              <stop offset="0.65" stop-color="var(--page-loading-shine-color)" stop-opacity="0" />
+              <animateTransform attributeName="gradientTransform" type="translate" from="-68 0" to="68 0" dur="1.6s" repeatCount="indefinite" />
+            </linearGradient>
+            <mask id="page-loading-icon-mask" mask-type="alpha">
+              <use href="#page-loading-icon-shape" />
+            </mask>
+            <clipPath id="page-loading-icon-clip">
+              <rect width="54" height="54" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
